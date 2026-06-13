@@ -1,0 +1,67 @@
+{
+  "manifest_version": 3,
+  "name": "super-chatbot",
+  "description": "Ask one prompt across multiple logged-in chatbot tabs and compare answers in one side panel.",
+  "version": "0.1.0",
+  "permissions": ["tabs", "windows", "scripting", "sidePanel", "storage"],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*",
+    "https://claude.ai/*",
+    "https://gemini.google.com/*",
+    "https://grok.com/*",
+    "https://x.com/*",
+    "https://chat.deepseek.com/*",
+    "https://www.kimi.com/*",
+    "https://kimi.com/*",
+    "https://perplexity.ai/*",
+    "https://www.perplexity.ai/*",
+    "https://qwen.ai/*",
+    "https://chat.qwen.ai/*",
+    "https://z.ai/*",
+    "https://chat.z.ai/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "src/sidepanel/sidepanel.html"
+  },
+  "action": {
+    "default_title": "super-chatbot",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://claude.ai/*",
+        "https://gemini.google.com/*",
+        "https://grok.com/*",
+        "https://x.com/*",
+        "https://chat.deepseek.com/*",
+        "https://www.kimi.com/*",
+        "https://kimi.com/*",
+        "https://perplexity.ai/*",
+        "https://www.perplexity.ai/*",
+        "https://qwen.ai/*",
+        "https://chat.qwen.ai/*",
+        "https://z.ai/*",
+        "https://chat.z.ai/*"
+      ],
+      "js": ["src/content/botAgent.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
